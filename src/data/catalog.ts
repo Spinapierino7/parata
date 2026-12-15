@@ -223,11 +223,11 @@ export const PRODUCTS: ProductWork[] = [
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: "gal-chulengos",
-    src: chulengosMk,
-    title: "Chulengos MK terminados",
-    subtitle: "Con fogonero lateral, chimenea, mesa de madera y estante inferior",
-    category: "parrillas",
+    id: "gal-trailer-lateral",
+    src: trailerLateral,
+    title: "Tráiler playo de un eje — vista lateral",
+    subtitle: "Chapa semilla de melón, guardabarros y ganchos de amarre",
+    category: "trailers",
   },
   {
     id: "gal-parrilla-cerrada",
@@ -244,11 +244,11 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: "parrillas",
   },
   {
-    id: "gal-trailer-lateral",
-    src: trailerLateral,
-    title: "Tráiler playo de un eje — vista lateral",
-    subtitle: "Chapa semilla de melón, guardabarros y ganchos de amarre",
-    category: "trailers",
+    id: "gal-porton-instalado",
+    src: portonInstalado,
+    title: "Portón de dos hojas instalado",
+    subtitle: "Frente completo con puerta peatonal",
+    category: "portones",
   },
   {
     id: "gal-trailer-frente",
@@ -265,18 +265,18 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: "trailers",
   },
   {
-    id: "gal-porton-instalado",
-    src: portonInstalado,
-    title: "Portón de dos hojas instalado",
-    subtitle: "Frente completo con puerta peatonal",
-    category: "portones",
-  },
-  {
     id: "gal-porton-taller",
     src: portonTaller,
     title: "Portón con herrería artesanal y malla",
     subtitle: "Listo en taller antes del montaje en obra",
     category: "portones",
+  },
+  {
+    id: "gal-chulengos",
+    src: chulengosMk,
+    title: "Chulengos MK terminados",
+    subtitle: "Con fogonero lateral, chimenea, mesa de madera y estante inferior",
+    category: "parrillas",
   },
   {
     id: "gal-cestos-1",

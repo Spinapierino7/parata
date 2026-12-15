@@ -23,6 +23,7 @@ export interface ProductWork {
   id: string;
   category: Exclude<CategoryKey, "todos">;
   categoryLabel: string;
+  code: string;
   title: string;
   badge: string;
   description: string;
@@ -43,6 +44,7 @@ export interface GalleryPhoto {
 
 export interface ServicePillar {
   id: string;
+  code: string;
   title: string;
   description: string;
   highlights: string[];
@@ -54,45 +56,48 @@ export const BRAND_IMAGES = {
 };
 
 export const CATEGORY_FILTERS: { key: CategoryKey; label: string }[] = [
-  { key: "todos", label: "Todos los trabajos" },
+  { key: "todos", label: "Todos" },
   { key: "parrillas", label: "Parrillas y Chulengos" },
   { key: "trailers", label: "Tráilers y Agro" },
   { key: "portones", label: "Portones y Herrería" },
-  { key: "serie", label: "Trabajos en Serie" },
+  { key: "serie", label: "Por Cantidad" },
 ];
 
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
     id: "agro",
-    title: "Agro y Mantenimiento de Tambos",
+    code: "01",
+    title: "Agro y mantenimiento de tambos",
     description:
-      "Soluciones resistentes para el trabajo diario en el campo, estructuras metálicas y reparación de equipos.",
+      "Atendemos establecimientos rurales en Mayor Buratovich y la zona: reparaciones estructurales, soldadura y armado de equipos de trabajo.",
     highlights: [
-      "Mantenimiento integral de tambos",
-      "Chasis, platos giratorios y refuerzos",
-      "Tráilers playos a pedido",
+      "Mantenimiento general de tambos",
+      "Montaje de aros giratorios y refuerzo de chasis",
+      "Tráilers playos armados por encargo",
     ],
   },
   {
     id: "ciudad",
-    title: "Herrería y Parrillas a Medida",
+    code: "02",
+    title: "Herrería, parrillas y frentes a medida",
     description:
-      "Diseño, fabricación e instalación con terminación cuidada para viviendas, quinchos y frentes.",
+      "Tomamos las medidas en obra, fabricamos en el taller con chapa negra reforzada y dejamos el trabajo instalado.",
     highlights: [
-      "Frentes y tapas guillotina para parrillas",
-      "Chulengos MK completos con fogonero",
-      "Portones artesanales y cerramientos",
+      "Frentes y tapas de parrilla tipo guillotina",
+      "Chulengos MK completos con fogonero lateral",
+      "Portones de dos hojas, herrajes y cerramientos",
     ],
   },
   {
     id: "serie",
-    title: "Fabricación por Encargo y en Cantidad",
+    code: "03",
+    title: "Fabricación por encargo y en cantidad",
     description:
-      "Producción uniforme con rolado de chapa y soldadura reforzada para espacios públicos, comercios o empresas.",
+      "Cortamos, rolamos y soldamos piezas repetitivas para comercios, municipios y obras particulares.",
     highlights: [
-      "Cestos reforzados por unidad o tanda",
-      "Cilindros y piezas roladas a medida",
-      "Presupuestos sin cargo en la zona",
+      "Cestos reforzados para veredas y plazas",
+      "Cilindros y piezas en chapa rolada a medida",
+      "Presupuesto sin cargo antes de arrancar",
     ],
   },
 ];
@@ -102,12 +107,13 @@ export const PRODUCTS: ProductWork[] = [
     id: "chulengos-mk",
     category: "parrillas",
     categoryLabel: "Parrillas y Chulengos",
+    code: "MK-01",
     title: "Chulengos MK",
     badge: "Fabricación propia",
     description:
-      "Chulengo de tambor reforzado pensado para durar y disfrutar al aire libre, listo para usar desde el primer fuego.",
+      "Chulengo de tambor reforzado con terminación MK, listo para usar en el patio o llevar al campo.",
     specs: [
-      "Tambor con tapa y chimenea",
+      "Tambor con tapa bisagrada y chimenea",
       "Fogonero lateral con porta carne integrado",
       "Mesa frontal de madera y estante inferior",
       "Grasera incluida",
@@ -119,15 +125,16 @@ export const PRODUCTS: ProductWork[] = [
     id: "parrilla-guillotina",
     category: "parrillas",
     categoryLabel: "Parrillas y Chulengos",
-    title: "Frente y Tapa de Parrilla Guillotina",
-    badge: "Hecho e instalado",
+    code: "MK-02",
+    title: "Frente y tapa de parrilla guillotina",
+    badge: "A medida e instalado",
     description:
-      "Sistema deslizable vertical liviano fabricado a medida e instalado en tu quincho, con detalle calado MK. También hacemos herrajes y fogoneros.",
+      "Sistema deslizable vertical liviano en chapa negra reforzada con emblema MK calado. También hacemos tapas, herrajes y fogoneros.",
     specs: [
-      "Sistema guillotina suave y liviano",
+      "Guía vertical liviana y pareja al subir",
       "Chapa negra reforzada",
-      "Fabricación e instalación a medida",
-      "Opción de tapas, herrajes y fogoneros",
+      "Medición, fabricación y colocación",
+      "Opción de herrajes y fogonero a medida",
     ],
     image: parrillaCerrada,
     secondaryImage: parrillaAbierta,
@@ -138,15 +145,16 @@ export const PRODUCTS: ProductWork[] = [
     id: "trailer-playo",
     category: "trailers",
     categoryLabel: "Tráilers y Agro",
-    title: "Tráiler Playo de Un Eje",
+    code: "MK-03",
+    title: "Tráiler playo de un eje",
     badge: "Por encargo",
     description:
-      "Tráiler playo robusto para traslado de carga, herramientas o uso rural, armado según la medida y necesidad de cada cliente.",
+      "Armado por pedido para trasladar carga, máquinas chicas o herramientas. Medidas y capacidad según lo que necesites llevar.",
     specs: [
-      "Piso en chapa semilla de melón antideslizante",
+      "Piso de chapa semilla de melón antideslizante",
       "Guardabarros reforzados",
-      "Ganchos de amarre perimetrales",
-      "Lanza en V estructural",
+      "Ganchos de amarre soldados en el perímetro",
+      "Lanza en V con acople reforzado",
     ],
     image: trailerLateral,
     secondaryImage: trailerFrente,
@@ -157,34 +165,36 @@ export const PRODUCTS: ProductWork[] = [
     id: "porton-medida",
     category: "portones",
     categoryLabel: "Portones y Herrería",
-    title: "Portón de Dos Hojas a Medida",
+    code: "MK-04",
+    title: "Portón de dos hojas a medida",
     badge: "Herrería artesanal",
     description:
-      "Frentes y cerramientos con detalles de herrería artesanal y malla desplegada, combinando seguridad, estética y durabilidad.",
+      "Frentes y cerramientos armados con perfil estructural, malla desplegada y detalles en hierro forjado a mano.",
     specs: [
-      "Dos hojas reforzadas a medida",
-      "Malla desplegada de alta resistencia",
+      "Dos hojas reforzadas según el ancho del frente",
+      "Malla desplegada soldada al marco",
       "Detalles de herrería artesanal",
-      "Ideal para frentes y cerramientos",
+      "Incluye puerta peatonal si el frente lo requiere",
     ],
     image: portonInstalado,
     secondaryImage: portonTaller,
-    secondaryLabel: "Ver fabricación",
+    secondaryLabel: "Ver en taller",
     whatsappTopic: "un portón o cerramiento a medida",
   },
   {
     id: "cestos-reforzados",
     category: "serie",
-    categoryLabel: "Trabajos en Serie",
-    title: "Cestos Reforzados en Cantidad",
-    badge: "Tandas y encargos",
+    categoryLabel: "Por Cantidad",
+    code: "MK-05",
+    title: "Cestos reforzados",
+    badge: "Por unidad o tanda",
     description:
-      "Cestos metálicos de chapa rolada preparados para uso intensivo en plazas, veredas y espacios públicos, por unidad o en serie.",
+      "Cestos de chapa rolada preparados para uso diario en veredas, plazas y espacios públicos. Se entregan pintados por unidad o por lote.",
     specs: [
-      "Chapa rolada con refuerzo superior e inferior",
-      "Base firme para amurar o apoyar",
-      "Pintura protectora de alta duración",
-      "Entregas individuales o por tanda",
+      "Cilindro de chapa rolada con aros de refuerzo",
+      "Patas firmes con base para amurar o apoyar",
+      "Pintura protectora para intemperie",
+      "Stock por encargo en cantidad",
     ],
     image: cestosTanda1,
     secondaryImage: cilindroTaller1,
@@ -195,14 +205,15 @@ export const PRODUCTS: ProductWork[] = [
     id: "agro-chasis",
     category: "trailers",
     categoryLabel: "Tráilers y Agro",
-    title: "Chasis, Aros Giratorios y Agro",
+    code: "MK-06",
+    title: "Chasis, aros giratorios y agro",
     badge: "Agro y tambos",
     description:
-      "Montaje de platos giratorios, reparación de acoplados rurales, refuerzos estructurales y mantenimiento general para el sector agropecuario.",
+      "Montaje de platos giratorios en acoplados rurales, refuerzos de chasis y trabajos de mantenimiento para tambos.",
     specs: [
       "Instalación de aro / plato giratorio",
-      "Refuerzos y soldadura en chasis agrícolas",
-      "Mantenimiento de tambos",
+      "Soldadura y refuerzo de chasis agrícolas",
+      "Mantenimiento de instalaciones de tambo",
       "Atención en Mayor Buratovich y la zona",
     ],
     image: aroGiratorio,
@@ -221,14 +232,14 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "gal-parrilla-cerrada",
     src: parrillaCerrada,
-    title: "Frente de parrilla guillotina (cerrado)",
+    title: "Frente de parrilla guillotina — cerrado",
     subtitle: "Chapa negra reforzada con emblema MK calado",
     category: "parrillas",
   },
   {
     id: "gal-parrilla-abierta",
     src: parrillaAbierta,
-    title: "Frente de parrilla guillotina (abierto)",
+    title: "Frente de parrilla guillotina — abierto",
     subtitle: "Deslizamiento vertical liviano hecho e instalado a medida",
     category: "parrillas",
   },
@@ -242,43 +253,43 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "gal-trailer-frente",
     src: trailerFrente,
-    title: "Tráiler playo — vista frontal y lanza",
-    subtitle: "Estructura reforzada lista para enganche",
+    title: "Tráiler playo — frente y lanza",
+    subtitle: "Estructura en V lista para enganche",
     category: "trailers",
   },
   {
     id: "gal-aro-giratorio",
     src: aroGiratorio,
     title: "Montaje de aro giratorio en chasis",
-    subtitle: "Trabajos de herrería y metalurgia para el agro",
+    subtitle: "Reparación y armado para acoplados rurales",
     category: "trailers",
   },
   {
     id: "gal-porton-instalado",
     src: portonInstalado,
     title: "Portón de dos hojas instalado",
-    subtitle: "Frente completo con puerta peatonal y cerramiento",
+    subtitle: "Frente completo con puerta peatonal",
     category: "portones",
   },
   {
     id: "gal-porton-taller",
     src: portonTaller,
-    title: "Portón con herrería artesanal y malla desplegada",
-    subtitle: "Terminación antes de montaje en obra",
+    title: "Portón con herrería artesanal y malla",
+    subtitle: "Listo en taller antes del montaje en obra",
     category: "portones",
   },
   {
     id: "gal-cestos-1",
     src: cestosTanda1,
     title: "Tanda de cestos reforzados",
-    subtitle: "Producción en serie para veredas y espacios públicos",
+    subtitle: "Lote completo para veredas y espacios públicos",
     category: "serie",
   },
   {
     id: "gal-cestos-2",
     src: cestosTanda2,
     title: "Cestos metálicos pintados",
-    subtitle: "Lote terminado listo para entrega",
+    subtitle: "Terminación gris industrial lista para entregar",
     category: "serie",
   },
   {
@@ -291,8 +302,8 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "gal-cilindro-2",
     src: cilindroTaller2,
-    title: "Control de medidas y soldadura",
-    subtitle: "Fabricación propia en nuestro taller de Mayor Buratovich",
+    title: "Control de medidas en banco",
+    subtitle: "Fabricación propia en Mayor Buratovich",
     category: "serie",
   },
 ];

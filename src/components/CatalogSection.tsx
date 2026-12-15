@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Eye, MessageCircle } from "lucide-react";
+import { Eye, MessageCircle } from "lucide-react";
 import { BRAND, buildWhatsAppUrl } from "../data/brand";
 import {
   CATEGORY_FILTERS,
@@ -18,55 +18,64 @@ function ProductCard({ product }: { product: ProductWork }) {
 
   const waUrl = buildWhatsAppUrl(
     BRAND.phones[0].whatsappDigits,
-    `Hola M.K! Me interesa consultar y pedir presupuesto por ${product.whatsappTopic}.`
+    `Hola M.K! Quería pedir presupuesto sin cargo por ${product.whatsappTopic}.`
   );
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-[#151920] transition hover:border-zinc-700">
-      <div className="relative aspect-[4/3] overflow-hidden bg-zinc-900">
+    <article className="flex flex-col border-2 border-[var(--bg-carbon)] bg-[var(--bg-cemento)]">
+      <div className="flex items-center justify-between border-b border-[var(--bg-carbon)] bg-[var(--bg-carbon)] px-4 py-2 text-xs">
+        <span className="font-mono font-bold text-[var(--naranja-sobre-oscuro)]">
+          {product.code}
+        </span>
+        <span className="font-semibold tracking-wider text-[var(--texto-plata)] uppercase">
+          {product.badge}
+        </span>
+      </div>
+
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-[var(--bg-carbon)] bg-[var(--bg-carbon)]">
         <img
           src={activeImage}
           alt={product.title}
           loading="lazy"
-          className="h-full w-full object-cover transition duration-300"
+          className="h-full w-full object-cover"
         />
-        <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-          <span className="rounded-md bg-zinc-950/85 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-orange-400 uppercase backdrop-blur-sm">
-            {product.badge}
-          </span>
-        </div>
 
         {product.secondaryImage && (
           <button
             type="button"
             onClick={() => setShowSecondary((prev) => !prev)}
-            className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-950/85 px-2.5 py-1.5 text-xs font-medium text-zinc-100 backdrop-blur-sm transition hover:border-orange-500 hover:text-orange-400"
+            className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 border border-[var(--acero)] bg-[var(--bg-carbon)] px-3 py-1.5 text-xs font-semibold text-[var(--texto-claro)] transition-colors hover:border-[var(--naranja-sobre-oscuro)] hover:text-[var(--naranja-sobre-oscuro)]"
           >
             <Eye className="h-3.5 w-3.5" />
-            {showSecondary ? "Ver foto principal" : product.secondaryLabel ?? "Ver otra vista"}
+            {showSecondary
+              ? "Ver foto principal"
+              : product.secondaryLabel ?? "Ver otra vista"}
           </button>
         )}
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          <p className="text-xs font-semibold tracking-wider text-orange-500 uppercase">
+          <p className="text-xs font-bold tracking-wider text-[var(--texto-grafito)] uppercase">
             {product.categoryLabel}
           </p>
-          <h3 className="mt-1 font-display text-2xl font-bold text-white uppercase">
+          <h3 className="mt-1 font-display text-2xl font-extrabold text-[var(--texto-carbon)] uppercase">
             {product.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--texto-grafito)]">
             {product.description}
           </p>
 
-          <ul className="mt-4 space-y-2 border-t border-zinc-800/80 pt-4">
+          <ul className="mt-4 space-y-1.5 border-t border-[var(--bg-cemento-borde)] pt-4">
             {product.specs.map((spec) => (
               <li
                 key={spec}
-                className="flex items-start gap-2 text-xs text-zinc-300 sm:text-sm"
+                className="flex items-start gap-2.5 text-xs font-medium text-[var(--texto-carbon)] sm:text-sm"
               >
-                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-500" />
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--naranja-forja)]"
+                />
                 <span>{spec}</span>
               </li>
             ))}
@@ -77,7 +86,7 @@ function ProductCard({ product }: { product: ProductWork }) {
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-orange-500/40 bg-orange-500/10 px-4 py-2.5 text-sm font-semibold text-orange-300 transition hover:bg-orange-500 hover:text-zinc-950"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 border-2 border-[var(--bg-carbon)] bg-[var(--naranja-forja)] px-4 py-2.5 text-sm font-bold text-[var(--texto-carbon)] transition-colors hover:bg-[var(--naranja-forja-hover)]"
         >
           <MessageCircle className="h-4 w-4" />
           Cotizar este trabajo
@@ -98,26 +107,29 @@ export function CatalogSection() {
   return (
     <section
       id="trabajos"
-      className="border-b border-zinc-800/80 bg-[#0d0f12] py-16 sm:py-20"
+      className="surface-cemento-suave border-b-2 border-[var(--bg-carbon)] py-16 text-[var(--texto-carbon)] sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[var(--bg-cemento-borde)] pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-widest text-orange-500 uppercase">
-              Catálogo y Trabajos
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
-              Fabricación propia con terminación reforzada
+            <div className="flex items-center gap-3">
+              <span className="inline-block h-0.5 w-8 bg-[var(--naranja-forja)]" />
+              <p className="text-xs font-bold tracking-widest text-[var(--texto-grafito)] uppercase">
+                Catálogo por rubro
+              </p>
+            </div>
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[var(--texto-carbon)] uppercase sm:text-5xl">
+              Qué fabricamos y cómo se arma cada trabajo
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Elegí un rubro para ver las características de cada producto y
-              pedí tu presupuesto sin cargo con tus medidas.
+            <p className="mt-3 text-sm leading-relaxed text-[var(--texto-grafito)] sm:text-base">
+              Elegí una categoría para ver materiales, terminaciones y pedir
+              presupuesto directo por WhatsApp con las medidas que necesitás.
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filtrar trabajos por categoría"
+            aria-label="Filtrar catálogo por categoría"
             className="flex flex-wrap gap-2"
           >
             {CATEGORY_FILTERS.map((filter) => {
@@ -129,10 +141,10 @@ export function CatalogSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(filter.key)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                  className={`border px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm ${
                     active
-                      ? "bg-orange-500 text-zinc-950 shadow-md shadow-orange-500/20"
-                      : "border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:text-white"
+                      ? "border-[var(--bg-carbon)] bg-[var(--bg-carbon)] text-[var(--texto-claro)]"
+                      : "border-[var(--bg-cemento-borde)] bg-[var(--bg-cemento)] text-[var(--texto-carbon)] hover:border-[var(--bg-carbon)]"
                   }`}
                 >
                   {filter.label}

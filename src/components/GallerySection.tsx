@@ -42,38 +42,47 @@ export function GallerySection() {
   return (
     <section
       id="galeria"
-      className="border-b border-zinc-800/80 bg-[#101318] py-16 sm:py-20"
+      className="surface-carbon border-b-2 border-[var(--borde-carbon)] py-16 text-[var(--texto-claro)] sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[var(--borde-carbon)] pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-widest text-orange-500 uppercase">
-              Galería del Taller
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
-              Fotos reales de trabajos entregados y en proceso
+            <div className="flex items-center gap-3">
+              <span className="inline-block h-0.5 w-8 bg-[var(--naranja-sobre-oscuro)]" />
+              <p className="text-xs font-bold tracking-widest text-[var(--naranja-sobre-oscuro)] uppercase">
+                Trabajos del Taller
+              </p>
+            </div>
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[var(--texto-claro)] uppercase sm:text-5xl">
+              Fotos reales de trabajos terminados y en banco
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Tocá cualquier imagen para ampliarla y ver los detalles de armado,
-              soldadura y terminación.
+            <p className="mt-3 text-sm leading-relaxed text-[var(--texto-plata)] sm:text-base">
+              Todo lo que ves en esta galería se fabricó e instaló desde nuestro
+              taller. Tocá cualquier foto para verla ampliada.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div
+            role="tablist"
+            aria-label="Filtrar galería por rubro"
+            className="flex flex-wrap gap-2"
+          >
             {CATEGORY_FILTERS.map((cat) => {
               const active = filter === cat.key;
               return (
                 <button
                   key={cat.key}
                   type="button"
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => {
                     setFilter(cat.key);
                     setLightboxIndex(null);
                   }}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`border px-3.5 py-2 text-xs font-semibold transition-colors ${
                     active
-                      ? "bg-orange-500 text-zinc-950"
-                      : "border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:text-white"
+                      ? "border-[var(--naranja-forja)] bg-[var(--naranja-forja)] text-[var(--texto-carbon)]"
+                      : "border-[var(--borde-carbon)] bg-[var(--bg-carbon-2)] text-[var(--texto-plata)] hover:border-[var(--acero)] hover:text-[var(--texto-claro)]"
                   }`}
                 >
                   {cat.label}
@@ -83,31 +92,48 @@ export function GallerySection() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {photos.map((photo, index) => (
-            <button
-              key={photo.id}
-              type="button"
-              onClick={() => setLightboxIndex(index)}
-              className="group relative aspect-square overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left focus:outline-none focus:ring-2 focus:ring-orange-500"
-            >
-              <img
-                src={photo.src}
-                alt={photo.title}
-                loading="lazy"
-                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-80 transition group-hover:opacity-95" />
-              <div className="absolute top-2.5 right-2.5 rounded-lg bg-black/60 p-1.5 text-zinc-200 opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
-                <ZoomIn className="h-4 w-4" />
-              </div>
-              <div className="absolute right-3 bottom-3 left-3">
-                <p className="text-xs font-semibold text-white line-clamp-2 sm:text-sm">
-                  {photo.title}
-                </p>
-              </div>
-            </button>
-          ))}
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {photos.map((photo, index) => {
+            const isLead = index === 0 && filter === "todos";
+            return (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setLightboxIndex(index)}
+                className={`group flex flex-col border border-[var(--borde-carbon)] bg-[var(--bg-carbon-2)] text-left transition-colors hover:border-[var(--naranja-sobre-oscuro)] ${
+                  isLead ? "sm:col-span-2 lg:col-span-2" : ""
+                }`}
+              >
+                <div
+                  className={`relative w-full overflow-hidden bg-black ${
+                    isLead ? "aspect-[16/9]" : "aspect-[4/3]"
+                  }`}
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="flex flex-1 items-end justify-between gap-3 border-t border-[var(--borde-carbon)] px-4 py-3">
+                  <div>
+                    <p className="font-display text-lg font-bold tracking-wide text-[var(--texto-claro)] uppercase">
+                      {photo.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--acero-claro)]">
+                      {photo.subtitle}
+                    </p>
+                  </div>
+                  <ZoomIn
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-[var(--acero-claro)] transition-colors group-hover:text-[var(--naranja-sobre-oscuro)]"
+                  />
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -117,17 +143,17 @@ export function GallerySection() {
           aria-modal="true"
           aria-label={activePhoto.title}
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-800 bg-[#14171d] shadow-2xl"
+            className="relative w-full max-w-4xl border-2 border-[var(--acero)] bg-[var(--bg-carbon)]"
           >
             <button
               type="button"
               onClick={() => setLightboxIndex(null)}
               aria-label="Cerrar vista ampliada"
-              className="absolute top-3 right-3 z-10 rounded-lg bg-black/70 p-2 text-zinc-200 transition hover:bg-orange-500 hover:text-zinc-950"
+              className="absolute top-3 right-3 z-10 border border-[var(--borde-carbon)] bg-[var(--bg-carbon)] p-2 text-[var(--texto-claro)] transition-colors hover:bg-[var(--naranja-forja)] hover:text-[var(--texto-carbon)]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -151,7 +177,7 @@ export function GallerySection() {
                           : (prev - 1 + photos.length) % photos.length
                       )
                     }
-                    className="absolute left-3 rounded-full bg-black/70 p-2.5 text-white transition hover:bg-orange-500 hover:text-zinc-950"
+                    className="absolute left-3 border border-[var(--borde-carbon)] bg-[var(--bg-carbon)] p-2.5 text-[var(--texto-claro)] transition-colors hover:bg-[var(--naranja-forja)] hover:text-[var(--texto-carbon)]"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -163,7 +189,7 @@ export function GallerySection() {
                         prev === null ? 0 : (prev + 1) % photos.length
                       )
                     }
-                    className="absolute right-3 rounded-full bg-black/70 p-2.5 text-white transition hover:bg-orange-500 hover:text-zinc-950"
+                    className="absolute right-3 border border-[var(--borde-carbon)] bg-[var(--bg-carbon)] p-2.5 text-[var(--texto-claro)] transition-colors hover:bg-[var(--naranja-forja)] hover:text-[var(--texto-carbon)]"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -171,14 +197,16 @@ export function GallerySection() {
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-4 border-t border-zinc-800 px-5 py-4">
+            <div className="flex items-center justify-between gap-4 border-t border-[var(--borde-carbon)] px-5 py-4">
               <div>
-                <h3 className="font-display text-xl font-bold text-white uppercase">
+                <h3 className="font-display text-xl font-bold text-[var(--texto-claro)] uppercase">
                   {activePhoto.title}
                 </h3>
-                <p className="text-sm text-zinc-400">{activePhoto.subtitle}</p>
+                <p className="text-sm text-[var(--acero-claro)]">
+                  {activePhoto.subtitle}
+                </p>
               </div>
-              <span className="shrink-0 text-xs font-medium text-zinc-500">
+              <span className="shrink-0 font-mono text-xs font-semibold text-[var(--naranja-sobre-oscuro)]">
                 {(lightboxIndex ?? 0) + 1} / {photos.length}
               </span>
             </div>

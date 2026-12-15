@@ -1,68 +1,95 @@
-import { Check, Flame, Layers, Tractor } from "lucide-react";
+import { BRAND, buildWhatsAppUrl } from "../data/brand";
 import { SERVICE_PILLARS } from "../data/catalog";
-
-const PILLAR_ICONS = {
-  agro: Tractor,
-  ciudad: Flame,
-  serie: Layers,
-} as const;
 
 export function ServicesSection() {
   return (
     <section
       id="servicios"
-      className="border-b border-zinc-800/80 bg-[#101318] py-16 sm:py-20"
+      className="surface-carbon border-b-2 border-[var(--borde-carbon)] py-16 text-[var(--texto-claro)] sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold tracking-widest text-orange-500 uppercase">
-            Qué hacemos
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
-            Soluciones metalúrgicas reales para cada necesidad
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
+        {/* Columna izquierda: ficha del taller */}
+        <div className="lg:col-span-5">
+          <div className="flex items-center gap-3">
+            <span className="inline-block h-0.5 w-8 bg-[var(--naranja-sobre-oscuro)]" />
+            <p className="text-xs font-bold tracking-widest text-[var(--naranja-sobre-oscuro)] uppercase">
+              El Taller
+            </p>
+          </div>
+          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[var(--texto-claro)] uppercase sm:text-5xl">
+            Cómo trabajamos en M.K
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Trabajamos hierro, chapa negra reforzada y estructuras a medida en
-            Mayor Buratovich y alrededores, tanto para establecimientos rurales
-            como para proyectos particulares y espacios públicos.
+          <p className="mt-4 text-sm leading-relaxed text-[var(--texto-plata)] sm:text-base">
+            Trabajamos hierro estructural, chapa negra reforzada, chapa semilla
+            de melón y malla desplegada. Tomamos el pedido, pasamos presupuesto
+            sin cargo y entregamos listo para usar o instalado en obra.
           </p>
+
+          <div className="rivet-plate mt-8 border border-[var(--borde-carbon)] bg-[var(--bg-carbon-2)] p-5">
+            <span className="rivet-dot absolute top-2 left-2" />
+            <span className="rivet-dot absolute top-2 right-2" />
+            <span className="rivet-dot absolute bottom-2 left-2" />
+            <span className="rivet-dot absolute right-2 bottom-2" />
+
+            <p className="font-mono text-xs font-bold tracking-wider text-[var(--naranja-sobre-oscuro)] uppercase">
+              Zona de trabajo
+            </p>
+            <p className="mt-1.5 text-sm font-semibold text-[var(--texto-claro)]">
+              {BRAND.address} — {BRAND.region}
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-[var(--acero-claro)]">
+              Si ya tenés medidas o un boceto, mandalo por WhatsApp y te
+              pasamos el presupuesto sin compromiso.
+            </p>
+            <a
+              href={buildWhatsAppUrl(
+                BRAND.phones[0].whatsappDigits,
+                "Hola M.K, tengo medidas para pasarles y pedir un presupuesto."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block border-b-2 border-[var(--naranja-sobre-oscuro)] pb-0.5 text-xs font-bold tracking-wider text-[var(--naranja-sobre-oscuro)] uppercase transition-colors hover:text-[var(--texto-claro)]"
+            >
+              Pasar medidas por WhatsApp →
+            </a>
+          </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {SERVICE_PILLARS.map((pillar) => {
-            const Icon =
-              PILLAR_ICONS[pillar.id as keyof typeof PILLAR_ICONS] ?? Tractor;
-            return (
-              <article
-                key={pillar.id}
-                className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#161a21] p-6 transition hover:border-orange-500/40"
-              >
-                <div>
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-400">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-5 font-display text-2xl font-bold text-white uppercase">
+        {/* Columna derecha: listado técnico asimétrico, sin tarjetas idénticas con íconos */}
+        <div className="divide-y divide-[var(--borde-carbon)] border-t border-b border-[var(--borde-carbon)] lg:col-span-7">
+          {SERVICE_PILLARS.map((pillar) => (
+            <article key={pillar.id} className="py-7 first:pt-2 last:pb-2">
+              <div className="grid gap-4 sm:grid-cols-12">
+                <div className="sm:col-span-2">
+                  <span className="font-display text-4xl font-extrabold text-[var(--naranja-sobre-oscuro)]">
+                    {pillar.code}
+                  </span>
+                </div>
+                <div className="sm:col-span-10">
+                  <h3 className="font-display text-2xl font-bold text-[var(--texto-claro)] uppercase sm:text-3xl">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--texto-plata)]">
                     {pillar.description}
                   </p>
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {pillar.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-xs font-medium text-[var(--acero-claro)] sm:text-sm"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[var(--naranja-sobre-oscuro)]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <ul className="mt-6 space-y-2.5 border-t border-zinc-800/80 pt-5">
-                  {pillar.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-zinc-200"
-                    >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

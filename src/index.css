@@ -1,15 +1,33 @@
 @import "tailwindcss";
 
+:root {
+  --bg-cemento: #d7d5ce;
+  --bg-cemento-suave: #e3e1db;
+  --bg-cemento-borde: #b5b2aa;
+  --bg-carbon: #161719;
+  --bg-carbon-2: #202226;
+  --borde-carbon: #30333a;
+  --acero: #7c818a;
+  --acero-claro: #b8bcc3;
+  --texto-carbon: #161719;
+  --texto-grafito: #383b41;
+  --texto-claro: #f2f1ed;
+  --texto-plata: #c2c5cb;
+  --naranja-forja: #eb631b;
+  --naranja-forja-hover: #d45412;
+  --naranja-sobre-oscuro: #f37934;
+}
+
 @theme {
   --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: #0d0f12;
-    color: #f4f4f5;
+    background-color: var(--bg-cemento);
+    color: var(--texto-carbon);
   }
 
   h1,
@@ -18,11 +36,74 @@
   .font-display {
     font-family: var(--font-display);
   }
+
+  ::selection {
+    background-color: var(--naranja-forja);
+    color: var(--texto-carbon);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--naranja-forja);
+    outline-offset: 2px;
+  }
 }
 
-.industrial-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Superficie mate tipo cemento / chapa trabajada, sin brillos ni blurs */
+.surface-cemento {
+  background-color: var(--bg-cemento);
+  background-image: radial-gradient(rgba(22, 23, 25, 0.045) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.surface-cemento-suave {
+  background-color: var(--bg-cemento-suave);
+}
+
+.surface-carbon {
+  background-color: var(--bg-carbon);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.015) 0%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+}
+
+/* Línea técnica tipo cota de plano */
+.cota-line {
+  position: relative;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.35;
+}
+
+.cota-line::before,
+.cota-line::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background-color: currentColor;
+}
+
+.cota-line::before {
+  left: 0;
+}
+
+.cota-line::after {
+  right: 0;
+}
+
+/* Remaches discretos en esquinas de placa metálica */
+.rivet-plate {
+  position: relative;
+}
+
+.rivet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--acero);
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }

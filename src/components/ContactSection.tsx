@@ -32,77 +32,82 @@ export function ContactSection() {
   return (
     <section
       id="contacto"
-      className="industrial-grid relative bg-[#0d0f12] py-16 sm:py-20"
+      className="surface-cemento py-16 text-[var(--texto-carbon)] sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Left column: Direct contact info */}
+          {/* Columna izquierda: datos directos del taller */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold tracking-widest text-orange-500 uppercase">
-              Contacto Directo
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
+            <div className="flex items-center gap-3">
+              <span className="inline-block h-0.5 w-8 bg-[var(--naranja-forja)]" />
+              <p className="text-xs font-bold tracking-widest text-[var(--texto-grafito)] uppercase">
+                Contacto Directo
+              </p>
+            </div>
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[var(--texto-carbon)] uppercase sm:text-5xl">
               Pedí tu presupuesto sin cargo
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Escribinos por WhatsApp, llamanos o acercate al taller. Atendemos
-              pedidos a medida y en cantidad en{" "}
-              <strong className="text-zinc-200">{BRAND.region}</strong>.
+            <p className="mt-3 text-sm leading-relaxed text-[var(--texto-grafito)] sm:text-base">
+              Escribinos por WhatsApp, llamanos o pasá por el taller en{" "}
+              <strong className="font-semibold text-[var(--texto-carbon)]">
+                {BRAND.region}
+              </strong>
+              .
             </p>
 
             <div className="mt-8 space-y-4">
-              {/* Address card */}
-              <div className="rounded-2xl border border-zinc-800 bg-[#151920] p-5">
+              {/* Dirección */}
+              <div className="border-2 border-[var(--bg-carbon)] bg-[var(--bg-cemento-suave)] p-5">
                 <div className="flex items-start gap-3.5">
-                  <div className="rounded-xl border border-orange-500/30 bg-orange-500/10 p-2.5 text-orange-400">
+                  <div className="border border-[var(--bg-carbon)] bg-[var(--bg-carbon)] p-2.5 text-[var(--naranja-sobre-oscuro)]">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-bold tracking-wider text-[var(--texto-grafito)] uppercase">
                       Dirección del taller
                     </p>
-                    <p className="mt-0.5 text-base font-semibold text-white">
+                    <p className="mt-0.5 text-base font-bold text-[var(--texto-carbon)]">
                       {BRAND.address}
                     </p>
-                    <p className="text-sm text-zinc-400">
+                    <p className="text-sm text-[var(--texto-grafito)]">
                       {BRAND.city}, {BRAND.country}
                     </p>
                     <a
                       href={BRAND.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-orange-400 hover:text-orange-300"
+                      className="mt-2.5 inline-flex items-center gap-1.5 border-b border-[var(--bg-carbon)] pb-0.5 text-xs font-bold text-[var(--texto-carbon)] transition-colors hover:border-[var(--naranja-forja)]"
                     >
-                      Ver ubicación en Google Maps
+                      Ver en Google Maps
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
                 </div>
               </div>
 
-              {/* Phones + WhatsApp */}
-              <div className="rounded-2xl border border-zinc-800 bg-[#151920] p-5">
-                <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+              {/* Teléfonos y WhatsApp */}
+              <div className="border-2 border-[var(--bg-carbon)] bg-[var(--bg-cemento-suave)] p-5">
+                <p className="text-xs font-bold tracking-wider text-[var(--texto-grafito)] uppercase">
                   Teléfonos y WhatsApp
                 </p>
                 <div className="mt-3 space-y-3">
                   {BRAND.phones.map((phone) => (
                     <div
                       key={phone.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/70 px-3.5 py-2.5"
+                      className="flex flex-wrap items-center justify-between gap-3 border border-[var(--bg-cemento-borde)] bg-[var(--bg-cemento)] px-3.5 py-2.5"
                     >
                       <div>
-                        <span className="block text-[11px] text-zinc-500">
+                        <span className="block text-[11px] font-semibold text-[var(--texto-grafito)] uppercase">
                           {phone.label}
                         </span>
-                        <span className="text-sm font-bold text-white">
+                        <span className="text-sm font-bold text-[var(--texto-carbon)]">
                           {phone.display}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <a
                           href={phone.telHref}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-zinc-200 transition hover:border-zinc-600 hover:text-white"
+                          className="inline-flex items-center gap-1.5 border border-[var(--bg-carbon)] bg-[var(--bg-cemento-suave)] px-3 py-1.5 text-xs font-bold text-[var(--texto-carbon)] transition-colors hover:bg-[var(--bg-carbon)] hover:text-[var(--texto-claro)]"
                         >
                           <Phone className="h-3.5 w-3.5" />
                           Llamar
@@ -114,7 +119,7 @@ export function ContactSection() {
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                          className="inline-flex items-center gap-1.5 border border-[var(--bg-carbon)] bg-[var(--naranja-forja)] px-3 py-1.5 text-xs font-bold text-[var(--texto-carbon)] transition-colors hover:bg-[var(--naranja-forja-hover)]"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           WhatsApp
@@ -130,39 +135,47 @@ export function ContactSection() {
                 href={BRAND.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-zinc-800 bg-[#151920] p-5 transition hover:border-blue-500/50"
+                className="flex items-center justify-between border-2 border-[var(--bg-carbon)] bg-[var(--bg-cemento-suave)] p-5 transition-colors hover:bg-[var(--bg-carbon)] hover:text-[var(--texto-claro)] group"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-2.5 text-blue-400">
+                  <div className="border border-[var(--bg-carbon)] bg-[var(--bg-carbon)] p-2.5 text-[var(--naranja-sobre-oscuro)]">
                     <Facebook className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-bold tracking-wider text-[var(--texto-grafito)] uppercase group-hover:text-[var(--acero-claro)]">
                       Facebook Oficial
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold text-white">
+                    <p className="mt-0.5 text-sm font-bold text-[var(--texto-carbon)] group-hover:text-[var(--texto-claro)]">
                       MKherreriaYmetalurgia
                     </p>
                   </div>
                 </div>
-                <ExternalLink className="h-4 w-4 text-zinc-400" />
+                <ExternalLink className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Right column: Interactive WhatsApp Quote Builder */}
+          {/* Columna derecha: armador de consulta por WhatsApp */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-zinc-800 bg-[#151920] p-6 shadow-2xl sm:p-8"
+              className="rivet-plate border-2 border-[var(--bg-carbon)] bg-[var(--bg-carbon)] p-6 text-[var(--texto-claro)] sm:p-8"
             >
-              <div className="border-b border-zinc-800 pb-5">
-                <h3 className="font-display text-2xl font-bold text-white uppercase sm:text-3xl">
-                  Armá tu consulta rápida por WhatsApp
+              <span className="rivet-dot absolute top-2.5 left-2.5" />
+              <span className="rivet-dot absolute top-2.5 right-2.5" />
+              <span className="rivet-dot absolute bottom-2.5 left-2.5" />
+              <span className="rivet-dot absolute right-2.5 bottom-2.5" />
+
+              <div className="border-b border-[var(--borde-carbon)] pb-5">
+                <p className="font-mono text-xs font-bold tracking-wider text-[var(--naranja-sobre-oscuro)] uppercase">
+                  Consulta directa
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-bold text-[var(--texto-claro)] uppercase sm:text-3xl">
+                  Armá tu mensaje por WhatsApp
                 </h3>
-                <p className="mt-1.5 text-sm text-zinc-400">
-                  Elegí qué necesitás y abrí el chat directo con el mensaje ya
-                  armado.
+                <p className="mt-1.5 text-sm text-[var(--texto-plata)]">
+                  Elegí el trabajo, contanos medidas o cantidad y se abre el
+                  chat listo para enviar.
                 </p>
               </div>
 
@@ -170,7 +183,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="quote-topic"
-                    className="block text-xs font-semibold tracking-wider text-zinc-300 uppercase"
+                    className="block text-xs font-bold tracking-wider text-[var(--acero-claro)] uppercase"
                   >
                     ¿Qué trabajo querés cotizar?
                   </label>
@@ -178,7 +191,7 @@ export function ContactSection() {
                     id="quote-topic"
                     value={topic}
                     onChange={(event) => setTopic(event.target.value)}
-                    className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-white focus:border-orange-500 focus:outline-none"
+                    className="mt-2 w-full border border-[var(--borde-carbon)] bg-[var(--bg-carbon-2)] px-4 py-3 text-sm text-[var(--texto-claro)] focus:border-[var(--naranja-forja)] focus:outline-none"
                   >
                     {QUOTE_TOPICS.map((item) => (
                       <option key={item} value={item}>
@@ -189,7 +202,7 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <span className="block text-xs font-semibold tracking-wider text-zinc-300 uppercase">
+                  <span className="block text-xs font-bold tracking-wider text-[var(--acero-claro)] uppercase">
                     Elegí a qué WhatsApp escribir
                   </span>
                   <div className="mt-2 grid gap-3 sm:grid-cols-2">
@@ -200,10 +213,10 @@ export function ContactSection() {
                           key={phone.id}
                           type="button"
                           onClick={() => setSelectedLineId(phone.id)}
-                          className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left transition ${
+                          className={`flex items-center justify-between border px-4 py-3 text-left transition-colors ${
                             active
-                              ? "border-orange-500 bg-orange-500/10 text-white"
-                              : "border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                              ? "border-[var(--naranja-sobre-oscuro)] bg-[var(--bg-carbon-2)] text-[var(--texto-claro)]"
+                              : "border-[var(--borde-carbon)] bg-[var(--bg-carbon-2)]/60 text-[var(--acero-claro)] hover:border-[var(--acero)]"
                           }`}
                         >
                           <div>
@@ -216,7 +229,9 @@ export function ContactSection() {
                           </div>
                           <MessageCircle
                             className={`h-5 w-5 ${
-                              active ? "text-orange-400" : "text-zinc-600"
+                              active
+                                ? "text-[var(--naranja-sobre-oscuro)]"
+                                : "text-[var(--acero)]"
                             }`}
                           />
                         </button>
@@ -228,7 +243,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="quote-details"
-                    className="block text-xs font-semibold tracking-wider text-zinc-300 uppercase"
+                    className="block text-xs font-bold tracking-wider text-[var(--acero-claro)] uppercase"
                   >
                     Medidas, cantidad o detalles (opcional)
                   </label>
@@ -238,13 +253,13 @@ export function ContactSection() {
                     value={details}
                     onChange={(event) => setDetails(event.target.value)}
                     placeholder="Ej: Frente de parrilla de 1,40 m de ancho, o 10 cestos reforzados para vereda, o mantenimiento en tambo..."
-                    className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-orange-500 focus:outline-none"
+                    className="mt-2 w-full border border-[var(--borde-carbon)] bg-[var(--bg-carbon-2)] px-4 py-3 text-sm text-[var(--texto-claro)] placeholder:text-[var(--acero)] focus:border-[var(--naranja-forja)] focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-orange-500 px-6 py-4 text-sm font-bold text-zinc-950 shadow-lg shadow-orange-500/20 transition hover:bg-orange-400"
+                  className="inline-flex w-full items-center justify-center gap-2.5 bg-[var(--naranja-forja)] px-6 py-4 text-sm font-bold text-[var(--texto-carbon)] transition-colors hover:bg-[var(--naranja-forja-hover)]"
                 >
                   <Send className="h-4 w-4" />
                   Enviar consulta por WhatsApp ({activePhone.display})
